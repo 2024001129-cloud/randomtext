@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>랜덤 문구</title>
+
+  <!-- 귀여운 폰트 -->
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Jua', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+
+      /* 네잎클로버 패턴 – 이번엔 선명하게 보이는 버전 */
+      background-image: url("data:image/svg+xml;utf8,
+        <svg width='140' height='140' xmlns='http://www.w3.org/2000/svg'>
+          <g fill='%2300c060' opacity='0.9'>
+            <path d='M70 15 
+                     C50 0, 25 20, 40 40 
+                     C25 55, 45 80, 70 65
+                     C95 80, 115 55, 100 40
+                     C115 20, 90 0, 70 15z'/>
+            <circle cx='70' cy='70' r='6' fill='%23008040'/>
+          </g>
+        </svg>
+      ");
+      background-repeat: repeat;
+      background-size: 140px 140px;
+    }
+
+    #quote {
+      font-size: 2rem;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 20px 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="quote"></div>
+
+  <script>
+    const messages = [
+      "오늘도 운 좋은 날이야!",
+      "너는 이미 충분히 멋져!",
+      "잘될 걱정만 해~",
+      "너의 하루가 반짝였으면 좋겠어",
+      "지금 이 순간도 소중해",
+      "행운이 곧 찾아올 거야!",
+      "네잎클로버보다 더 특별한 사람!"
+    ];
+
+    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById("quote").innerText = randomMsg;
+  </script>
+
+</body>
+</html>
